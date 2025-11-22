@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal informatics</title>
+    <link href="https://fonts.googleapis.com/css2?family=playfair+Dispaly:Wght@400;600;700&family=Manrope:Wght@400;500;600;700&display=swap"
+     rel="stylesheet"/>
+    <style>
+        /*parameters*/
+        :root {
+        --primary-color: #ffffff;
+        --secondary-color: #e0e6eb;
+        --ternary-color: #ccd6e0;
+        --fouth-color: #323a45;
+        --main-text: rgb(13, 13, 13);
+        }
+
+        body {
+            font-family: "Manrope",Arial,sans-serif;
+            font-size:18px;
+            font-weight:400;
+            line-height:25.2px;
+            color: rgb(13, 13, 13);
+            background-color: var(--primary-color);
+            margin:0px;
+            padding:0px;
+        }
+
+        .nav {
+             padding:10px;
+             display:grid;
+             grid-template-columns: auto auto;
+             background-color:var(--fouth-color);
+            }
+        .navbar {
+             position: relative;
+             color: var(--primary-color);
+             background-color: var(--fouth-color);
+             display: flex;
+             padding-top: 20px;
+             justify-content: right;
+             right: 10px;
+            }
+        .brand-name {
+            font-family: "Playfair Display", "Times News Roman", Times, serif;
+            font-size: 25px;
+            font-weight: 400;
+            line-height: 10px;
+            color: var(--primary-color);
+        }
+        .brand-name p {
+            font-size: 15px;
+        }
+        .search{
+            padding: 10px;
+        }   
+        .login {
+             padding: 10px;
+                }
+        .menu-btn {
+             padding: 10px;
+                }
+        .search:hover {
+            color: var(--ternary-color);
+            cursor: pointer;
+        }
+        .login:hover {
+            color: var(--ternary-color);
+            cursor: pointer;
+        }
+        .menu-btn :hover {
+            color: var(--ternary-color);
+            cursor: pointer;
+        }
+        .sub-heads {
+            margin: 10px;
+            padding: 10px;
+            text-align: center;
+            background-color: var(--secondary-color);
+        }
+        .card-body {
+            /*background-image: linear-gradient(to left top,var(--secondary-color),var(--primary-color),var(--ternary-color));*/
+            background-image: url('https://i.pinimg.com/1200x/a8/fe/d5/a8fed574ea986e6b59296bba0378dcf7.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            border-radius: 5px;
+            border: 1px solid var(--fouth-color);
+            margin: 10px;
+            width: 300px;
+            height: 200px;
+        }
+        .card-title {
+            text-align: center;
+        }
+        .card-btn {
+            border: 1px solid var(--fouth-color);
+            border-radius: 5px;
+            width: fit-content;
+            text-align: center;
+            padding: 5px;
+            margin: 10px;
+        }
+        .card {
+            display: grid;
+            grid-template-columns: auto auto auto auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav">
+        <div class="brand-name">
+            <h2>Universal Informatics</h2>
+            <p style="font-weight: bolder">
+                The symbol of Skills,Success & Technology....
+            </p>
+        </div>
+        <div class="navbar">
+            <div class="search">search</div>
+            <div class="login">login</div>
+            <div class="menu-btn">menu</div>
+        </div>
+    </div>
+    <!--sections-->
+        <section class="sec-a">
+           
+            <div class="sub-heads">
+                <h3>Our Course Offerings</h3>
+                <p>Universal Informatics empowers learners with 35+ future ready courses</p>
+            </div>
+          <!--content section-->
+            <div class="card"> 
+                {% for x in data %}
+                <div class="card-body">
+                    <div class="card-title">{{x.course_name}}</div>
+                    <div class="card-btn">{{x.course_duration}}</div>
+                    <div class="card-btn">{{x.course_fees}}</div>
+                    <div class="card-btn">more information</div>
+                </div>
+                {% endfor %}
+            </div>
+    </section>
+</body>
+

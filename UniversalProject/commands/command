@@ -1,0 +1,9 @@
+python --version
+django-admine startproject project name
+cd project name
+django-admine startapp project app
+py manage.py runserver(check)
+py manage.py makemigrations
+py manage.py migrate
+py manage.py createsuperuser
+py manage.py runserver
